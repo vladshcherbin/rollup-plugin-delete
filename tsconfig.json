@@ -1,10 +1,7 @@
 {
   "extends": "@shcherbin/typescript-config",
   "compilerOptions": {
-    "types": [
-      "fs-extra",
-      "node"
-    ]
+    "types": ["node"]
   },
   "include": [
     "./src/**/*.ts",

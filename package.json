@@ -24,9 +24,7 @@
   "devDependencies": {
     "@shcherbin/oxc-config": "^0.5.2",
     "@shcherbin/typescript-config": "^2.0.0",
-    "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.12",
-    "fs-extra": "^11.3.2",
     "oxlint": "^1.99.0",
     "replace-in-file": "^8.4.0",
     "tsdown": "^0.23.12",

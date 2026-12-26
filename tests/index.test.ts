@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { after, afterEach, before, beforeEach, describe, mock, test } from 'node:test'
 import { setTimeout } from 'node:timers/promises'
-import { ensureFile, pathExists, remove } from 'fs-extra'
 import { replaceInFile } from 'replace-in-file'
 import { rollup, watch } from 'rollup'
 import del, { type Options } from '../src/index.ts'
@@ -20,20 +21,21 @@ before(() => {
 })
 
 beforeEach(async () => {
-  await ensureFile('dist/app.js')
-  await ensureFile('dist/app.css')
+  await mkdir('dist', { recursive: true })
+  await writeFile('dist/app.js', '')
+  await writeFile('dist/app.css', '')
 })
 
 afterEach(async () => {
-  await remove('dist')
+  await rm('dist', { force: true, recursive: true })
 })
 
 await describe('Targets', async () => {
   await test('Empty', async () => {
     await build()
 
-    assert.strictEqual(await pathExists('dist/app.js'), true)
-    assert.strictEqual(await pathExists('dist/app.css'), true)
+    assert.strictEqual(existsSync('dist/app.js'), true)
+    assert.strictEqual(existsSync('dist/app.css'), true)
   })
 
   await test('Files', async () => {
@@ -41,9 +43,9 @@ await describe('Targets', async () => {
       targets: 'dist/*.{js,css}'
     })
 
-    assert.strictEqual(await pathExists('dist'), true)
-    assert.strictEqual(await pathExists('dist/app.js'), false)
-    assert.strictEqual(await pathExists('dist/app.css'), false)
+    assert.strictEqual(existsSync('dist'), true)
+    assert.strictEqual(existsSync('dist/app.js'), false)
+    assert.strictEqual(existsSync('dist/app.css'), false)
   })
 
   await test('Folders', async () => {
@@ -51,7 +53,7 @@ await describe('Targets', async () => {
       targets: 'dist'
     })
 
-    assert.strictEqual(await pathExists('dist'), false)
+    assert.strictEqual(existsSync('dist'), false)
   })
 })
 
@@ -72,7 +74,7 @@ await describe('Options', async () => {
       verbose: true
     })
 
-    assert.strictEqual(await pathExists('dist'), false)
+    assert.strictEqual(existsSync('dist'), false)
     assert.strictEqual(log.mock.callCount(), 2)
     assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Deleted: 1')
     assert.strictEqual(log.mock.calls[1]?.arguments[0], `${import.meta.dirname}/sample/dist`)
@@ -84,7 +86,7 @@ await describe('Options', async () => {
       verbose: true
     })
 
-    assert.strictEqual(await pathExists('dist'), true)
+    assert.strictEqual(existsSync('dist'), true)
     assert.strictEqual(log.mock.callCount(), 1)
     assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Deleted: 0')
   })
@@ -95,14 +97,14 @@ await describe('Options', async () => {
       targets: 'dist'
     })
 
-    assert.strictEqual(await pathExists('dist'), true)
+    assert.strictEqual(existsSync('dist'), true)
     assert.strictEqual(log.mock.callCount(), 2)
     assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Expected to be deleted: 1')
     assert.strictEqual(log.mock.calls[1]?.arguments[0], `${import.meta.dirname}/sample/dist`)
   })
 
   await test('Run once', async () => {
-    assert.strictEqual(await pathExists('dist/app.js'), true)
+    assert.strictEqual(existsSync('dist/app.js'), true)
 
     const watcher = watch({
       input: 'src/index.js',
@@ -120,12 +122,12 @@ await describe('Options', async () => {
 
     await setTimeout(100)
 
-    assert.strictEqual(await pathExists('dist/app.js'), false)
-    assert.strictEqual(await pathExists('dist/index.js'), true)
+    assert.strictEqual(existsSync('dist/app.js'), false)
+    assert.strictEqual(existsSync('dist/index.js'), true)
 
-    await ensureFile('dist/app.js')
+    await writeFile('dist/app.js', '')
 
-    assert.strictEqual(await pathExists('dist/app.js'), true)
+    assert.strictEqual(existsSync('dist/app.js'), true)
 
     await replaceInFile({
       files: 'src/index.js',
@@ -135,8 +137,8 @@ await describe('Options', async () => {
 
     await setTimeout(100)
 
-    assert.strictEqual(await pathExists('dist/app.js'), true)
-    assert.strictEqual(await pathExists('dist/index.js'), true)
+    assert.strictEqual(existsSync('dist/app.js'), true)
+    assert.strictEqual(existsSync('dist/index.js'), true)
 
     await watcher.close()
 
