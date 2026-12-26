@@ -1,10 +1,13 @@
 {
-  "extends": "@tsconfig/node18/tsconfig.json",
+  "extends": "@shcherbin/typescript-config",
   "compilerOptions": {
-    "declaration": true,
-    "noImplicitReturns": true,
-    "outDir": "dist",
-    "verbatimModuleSyntax": true
+    "types": [
+      "fs-extra",
+      "node"
+    ]
   },
-  "include": ["src"]
+  "include": [
+    "./src/**/*.ts",
+    "./tests/**/*.ts"
+  ]
 }

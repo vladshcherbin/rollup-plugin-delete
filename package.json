@@ -22,14 +22,14 @@
   },
   "devDependencies": {
     "@shcherbin/eslint-config-node": "^0.4.1",
-    "@tsconfig/node18": "^18.2.6",
+    "@shcherbin/typescript-config": "^2.0.0",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^25.0.0",
+    "@types/node": "^26.6.12",
     "eslint": "^9.39.1",
     "fs-extra": "^11.3.2",
     "replace-in-file": "^8.4.0",
     "tsdown": "^0.23.12",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "files": [
     "dist",
