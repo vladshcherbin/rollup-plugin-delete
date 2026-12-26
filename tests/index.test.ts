@@ -1,7 +1,7 @@
-import { ensureFile, pathExists, remove } from 'fs-extra'
 import assert from 'node:assert/strict'
 import { after, afterEach, before, beforeEach, describe, mock, test } from 'node:test'
 import { setTimeout } from 'node:timers/promises'
+import { ensureFile, pathExists, remove } from 'fs-extra'
 import { replaceInFile } from 'replace-in-file'
 import { rollup, watch } from 'rollup'
 import del, { type Options } from '../src/index.ts'
@@ -129,7 +129,7 @@ await describe('Options', async () => {
 
     await replaceInFile({
       files: 'src/index.js',
-      from: /hey/g,
+      from: /hey/gv,
       to: 'ho'
     })
 
@@ -142,7 +142,7 @@ await describe('Options', async () => {
 
     await replaceInFile({
       files: 'src/index.js',
-      from: /ho/g,
+      from: /ho/gv,
       to: 'hey'
     })
   })

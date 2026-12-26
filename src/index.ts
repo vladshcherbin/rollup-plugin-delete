@@ -52,7 +52,7 @@ export default function del(options: Options = {}): Plugin {
 
   return {
     name: 'delete',
-    // eslint-disable-next-line perfectionist/sort-objects
+    // oxlint-disable-next-line perfectionist/sort-objects
     [hook]: async () => {
       if (runOnce && deleted) {
         return
@@ -74,7 +74,6 @@ export default function del(options: Options = {}): Plugin {
         }
       }
 
-      // eslint-disable-next-line require-atomic-updates
       deleted = true
     }
   }
