@@ -11,8 +11,9 @@
   "scripts": {
     "build": "tsdown",
     "lint": "oxlint",
-    "prepublishOnly": "pnpm lint && pnpm test && pnpm build",
-    "test": "node --test"
+    "prepublishOnly": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "del": "^8.0.1"

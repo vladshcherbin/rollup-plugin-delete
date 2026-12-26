@@ -74,8 +74,8 @@ await describe('Options', async () => {
 
     assert.strictEqual(await pathExists('dist'), false)
     assert.strictEqual(log.mock.callCount(), 2)
-    assert.strictEqual(log.mock.calls[0].arguments[0], 'Deleted: 1')
-    assert.strictEqual(log.mock.calls[1].arguments[0], `${import.meta.dirname}/sample/dist`)
+    assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Deleted: 1')
+    assert.strictEqual(log.mock.calls[1]?.arguments[0], `${import.meta.dirname}/sample/dist`)
   })
 
   await test('Verbose, no targets', async () => {
@@ -86,7 +86,7 @@ await describe('Options', async () => {
 
     assert.strictEqual(await pathExists('dist'), true)
     assert.strictEqual(log.mock.callCount(), 1)
-    assert.strictEqual(log.mock.calls[0].arguments[0], 'Deleted: 0')
+    assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Deleted: 0')
   })
 
   await test('DryRun', async () => {
@@ -97,8 +97,8 @@ await describe('Options', async () => {
 
     assert.strictEqual(await pathExists('dist'), true)
     assert.strictEqual(log.mock.callCount(), 2)
-    assert.strictEqual(log.mock.calls[0].arguments[0], 'Expected to be deleted: 1')
-    assert.strictEqual(log.mock.calls[1].arguments[0], `${import.meta.dirname}/sample/dist`)
+    assert.strictEqual(log.mock.calls[0]?.arguments[0], 'Expected to be deleted: 1')
+    assert.strictEqual(log.mock.calls[1]?.arguments[0], `${import.meta.dirname}/sample/dist`)
   })
 
   await test('Run once', async () => {
