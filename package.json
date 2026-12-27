@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "del": "^8.0.1"
+    "del": "^9.0.1"
   },
   "peerDependencies": {
     "rollup": "*"
@@ -47,7 +47,7 @@
     "directory"
   ],
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22"
   },
   "sideEffects": false,
   "type": "module",
