@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { mkdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { after, afterEach, before, beforeEach, describe, mock, test } from 'node:test'
 import { setTimeout } from 'node:timers/promises'
-import { replaceInFile } from 'replace-in-file'
 import { rollup, watch } from 'rollup'
 import del, { type Options } from '../src/index.ts'
 
@@ -129,11 +128,9 @@ await describe('Options', async () => {
 
     assert.strictEqual(existsSync('dist/app.js'), true)
 
-    await replaceInFile({
-      files: 'src/index.js',
-      from: /hey/gv,
-      to: 'ho'
-    })
+    const source = await readFile('src/index.js', 'utf8')
+
+    await writeFile('src/index.js', source.replaceAll('hey', 'ho'))
 
     await setTimeout(100)
 
@@ -142,10 +139,6 @@ await describe('Options', async () => {
 
     await watcher.close()
 
-    await replaceInFile({
-      files: 'src/index.js',
-      from: /ho/gv,
-      to: 'hey'
-    })
+    await writeFile('src/index.js', source)
   })
 })
